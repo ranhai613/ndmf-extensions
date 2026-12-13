@@ -1,0 +1,8 @@
+{
+    "name": "ranhai613.NDMFExtensions",
+    "rootNamespace": "ranhai613.NDMFExtensions",
+    "references": [
+        "GUID:fe747755f7b44e048820525b07f9b956",
+        "GUID:3456780c4fb2d324ab9c633d6f1b0ddb"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "dev.ranhai613.ndmf-extensions",
+  "displayName": "Ranhai's NDMF Extensions",
+  "version": "0.1.0",
+  "description": "NDMF extensions for VRChat avatars.",
+  "unity": "2022.3",
+  "unityRelease": "22f1",
+  "author": {
+    "name": "ranhai613"
+  },
+  "vpmDependencies": {
+    "com.vrchat.avatars": ">=3.10.7 <4.0.0",
+    "nadena.dev.ndmf": ">=1.15.1 <2.0.0"
+  },
+  "license": "MIT"
+}
