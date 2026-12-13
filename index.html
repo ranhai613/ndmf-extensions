@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install Ranhai's NDMF Extensions for VRChat avatars through Creator Companion.">
+  <meta name="theme-color" content="#24273a">
+  <title>Ranhai's NDMF Extensions</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="site-header layout">
+    <a class="brand" href="./" aria-label="Ranhai's NDMF Extensions home">RNE</a>
+    <a class="source-link" href="https://github.com/ranhai613/ndmf-extensions">GitHub</a>
+  </header>
+
+  <main class="layout">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Ranhai&rsquo;s NDMF Extensions</h1>
+      <p class="description">Sync BlendShape animations and attach objects to skinned meshes on your VRChat avatar.</p>
+      <div class="actions">
+        <a class="install" id="add-repo" href="index.json">Add to Creator Companion</a>
+        <a class="releases" href="https://github.com/ranhai613/ndmf-extensions/releases">View releases</a>
+      </div>
+
+      <div class="repository">
+        <label for="repo-url">VPM repository URL</label>
+        <div class="repository-controls">
+          <input id="repo-url" type="url" value="https://ranhai613.github.io/ndmf-extensions/index.json" readonly spellcheck="false">
+          <button id="copy-repo" class="copy" type="button" hidden>Copy URL</button>
+          <a class="listing-link" href="index.json">JSON</a>
+        </div>
+        <span id="copy-status" class="sr-only" role="status"></span>
+      </div>
+    </section>
+
+    <section class="components" aria-labelledby="components-title">
+      <h2 id="components-title">Components</h2>
+      <dl class="component-list">
+        <div>
+          <dt>Blendshape Animation Sync</dt>
+          <dd>Drive animation properties with a BlendShape weight.</dd>
+        </div>
+        <div>
+          <dt>Skinned Mesh Constraint</dt>
+          <dd>Follow a skinned surface as bones and BlendShapes deform it.</dd>
+        </div>
+        <div>
+          <dt>Skinned Mesh Blendshape Constraint</dt>
+          <dd>Follow BlendShape changes using lightweight Transform animation.</dd>
+        </div>
+        <div>
+          <dt>Skinned Mesh Bone Constraint</dt>
+          <dd>Follow changes in surface position and orientation driven by bones.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    const listing = new URL("index.json", location.href);
+    const field = document.getElementById("repo-url");
+    const copy = document.getElementById("copy-repo");
+    const status = document.getElementById("copy-status");
+    let reset;
+
+    field.value = listing.href;
+    document.getElementById("add-repo").href = "vcc://vpm/addRepo?url=" + encodeURIComponent(listing.href);
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        copy.textContent = "Copied";
+        status.textContent = "Repository URL copied.";
+      } catch {
+        field.focus();
+        field.select();
+        copy.textContent = "Selected";
+        status.textContent = "Repository URL selected. Use your device's copy command.";
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => {
+        copy.textContent = "Copy URL";
+        status.textContent = "";
+      }, 2300);
+    });
+  </script>
+</body>
+</html>
